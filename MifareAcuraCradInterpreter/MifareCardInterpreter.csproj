@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>MifareCardInterpreter</AssemblyName>
+    <RootNamespace>MifareCardInterpreter</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- DLLs directly referenced -->
+  <ItemGroup>
+    <Reference Include="GNetPlus">
+      <HintPath>../libs/GNetPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="MifareReader">
+      <HintPath>../libs/MifareReader.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Copy them to output dir -->
+  <ItemGroup>
+    <None Include="../libs/GNetPlus.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="../libs/MifareReader.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
